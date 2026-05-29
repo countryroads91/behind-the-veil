@@ -114,8 +114,8 @@
     const defs = svg.append("defs");
     const grad = defs.append("linearGradient").attr("id", "cumGrad")
       .attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 1);
-    grad.append("stop").attr("offset", "0%").attr("stop-color", "#e0a64e").attr("stop-opacity", .42);
-    grad.append("stop").attr("offset", "100%").attr("stop-color", "#e0a64e").attr("stop-opacity", .02);
+    grad.append("stop").attr("offset", "0%").attr("stop-color", "#a8381f").attr("stop-opacity", .34);
+    grad.append("stop").attr("offset", "100%").attr("stop-color", "#a8381f").attr("stop-opacity", .02);
 
     // y grid + labels
     const gg = g.append("g").attr("class", "grid");
@@ -123,7 +123,7 @@
       gg.append("line").attr("x1", 0).attr("x2", iw).attr("y1", y(v)).attr("y2", y(v));
       gg.append("text").attr("class", "ax-y").attr("x", -10).attr("y", y(v))
         .attr("text-anchor", "end").attr("dominant-baseline", "middle")
-        .attr("font-family", "var(--mono)").attr("font-size", 11).attr("fill", "#7d7058")
+        .attr("font-family", "var(--sc)").attr("font-size", 11).attr("fill", "#937f5d")
         .text(v + "%");
     });
 
@@ -132,7 +132,7 @@
     const ax = g.append("g").attr("class", "axis");
     xticks.forEach(t => {
       ax.append("text").attr("x", x(t)).attr("y", ih + 24).attr("text-anchor", "middle")
-        .attr("font-family", "var(--mono)").attr("font-size", 11).attr("fill", "#7d7058")
+        .attr("font-family", "var(--sc)").attr("font-size", 11).attr("fill", "#937f5d")
         .text(t < 0 ? (Math.abs(t) >= 1000 ? (Math.abs(t) / 1000) + "k BCE" : Math.abs(t) + " BCE")
           : (t <= 1 ? "1 CE" : t));
     });
@@ -438,8 +438,8 @@
       const n = Math.min(150, Math.floor(r.width * r.height / 9000));
       stars = Array.from({ length: n }, () => ({
         x: Math.random() * w, y: Math.random() * h,
-        r: Math.random() * 1.4 * devicePixelRatio + 0.3,
-        a: Math.random() * 0.5 + 0.1,
+        r: Math.random() * 1.3 * devicePixelRatio + 0.3,
+        a: Math.random() * 0.13 + 0.04,
         vy: (Math.random() * 0.12 + 0.02) * devicePixelRatio,
         tw: Math.random() * Math.PI * 2,
       }));
@@ -451,7 +451,7 @@
         if (s.y > h) s.y = 0;
         const a = s.a * (0.6 + 0.4 * Math.sin(s.tw));
         ctx.beginPath();
-        ctx.fillStyle = `rgba(224,176,108,${a})`;
+        ctx.fillStyle = `rgba(70,52,28,${a})`;
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       }
       raf = requestAnimationFrame(frame);
