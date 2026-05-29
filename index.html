@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Behind the Veil — Who Were You? · A demographic thought experiment</title>
+<meta name="description" content="If you could be born as any human who ever lived, who would you most likely be? A rigorous, sourced model of all 117 billion lives — with an interactive deep-time map." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
+<script src="js/map.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <canvas class="hero-stars" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow reveal">A thought experiment · 117&nbsp;billion lives</p>
+    <h1 class="reveal d1">Behind the veil,<br><em>who were you?</em></h1>
+    <p class="lede reveal d2">
+      Suppose you knew nothing about the life that would be yours — not the century,
+      not the country, not whether you'd be born rich, poor, or owned by someone else.
+      Every human who has ever lived is one ticket in the draw.
+      Pull one at random. This is who you almost certainly are.
+    </p>
+    <div class="verdict reveal d3" id="verdict">
+      <span class="v-line" style="--i:0">You are a <strong>farmer.</strong></span>
+      <span class="v-line" style="--i:1">You were born around the year <strong>190.</strong></span>
+      <span class="v-line" style="--i:2">You live in monsoon Asia, in a village with no name on any map.</span>
+      <span class="v-line" style="--i:3">You will likely never learn to read — and you may bury half of your children.</span>
+    </div>
+    <a class="scroll-cue reveal d4" href="#count" aria-label="Scroll to begin">
+      <span>Begin the reckoning</span><span class="arrow">↓</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== THE COUNT ===================== -->
+  <section class="band count" id="count">
+    <div class="wrap narrow">
+      <p class="kicker">I · The urn</p>
+      <h2>Every life is one ticket.</h2>
+      <p class="body">
+        The veil of ignorance is usually a question about justice. Turn it into a question
+        about <em>demography</em> and it sharpens: across all of human history, where and when
+        and into what would a randomly chosen person most likely be born? Each human who ever
+        lived counts exactly once, so the answer is simply the shape of all the births that
+        ever happened.
+      </p>
+      <div class="bignum-row">
+        <div class="bignum">
+          <span class="num" data-count="117020448575" data-suffix="">0</span>
+          <span class="cap">people ever born, since the Paleolithic</span>
+        </div>
+        <div class="bignum">
+          <span class="num" data-count="6.8" data-decimals="1" data-suffix="%">0</span>
+          <span class="cap">of them are alive right now</span>
+        </div>
+      </div>
+      <p class="body">
+        Your intuition reaches for the present — eight billion people, glowing screens, long lives.
+        But the living are a rounding error. The draw is dominated by the enormous, silent
+        majority who came before, and they did not live like us at all.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== THE REVERSAL (chart) ===================== -->
+  <section class="band reversal" id="reversal">
+    <div class="wrap">
+      <p class="kicker">II · The great reversal</p>
+      <h2>You expect the present.<br>The past holds the crowd.</h2>
+      <p class="body wide">
+        For almost all of human history, people were born quickly and died young. High birth
+        rates and high death rates meant immense turnover — billions upon billions of short lives.
+        So the cumulative count of humanity fills up <em>early</em>. Drag your eye up the curve:
+        by the time the Roman and Han empires meet across Eurasia, half of everyone who would
+        ever live has already been born.
+      </p>
+      <figure class="chart-figure">
+        <div id="cumChart" class="chart" role="img" aria-label="Cumulative share of all humans ever born, over time"></div>
+        <figcaption class="chart-cap" id="cumCaption"></figcaption>
+      </figure>
+      <div class="stat-strip" id="reversalStats"></div>
+    </div>
+  </section>
+
+  <!-- ===================== THE ATLAS (map + slider) ===================== -->
+  <section class="band atlas" id="atlas">
+    <div class="wrap">
+      <p class="kicker">III · An atlas of the odds</p>
+      <h2>Where the lives were.</h2>
+      <p class="body wide">
+        This is a real map — every coastline drawn from survey data — but coloured by something
+        you can't see from space: how much of living humanity each region held, century by century.
+        Move through twelve thousand years and watch the crowd gather, overwhelmingly, in the
+        farming heartlands of monsoon Asia.
+      </p>
+
+      <div class="atlas-stage">
+        <div class="map-holder">
+          <svg id="map" role="img" aria-label="World map coloured by share of humanity over time"></svg>
+          <div class="map-tooltip" id="mapTip" hidden></div>
+        </div>
+        <aside class="atlas-readout" id="readout">
+          <div class="ro-year"><span id="roYear">—</span></div>
+          <div class="ro-era" id="roEra">—</div>
+          <dl class="ro-stats">
+            <div><dt>World population</dt><dd id="roPop">—</dd></div>
+            <div><dt>Already born by now</dt><dd id="roBorn">—</dd></div>
+            <div><dt>The most common life</dt><dd id="roWork">—</dd></div>
+          </dl>
+          <div class="ro-leader" id="roLeader"></div>
+        </aside>
+      </div>
+
+      <div class="time-controls">
+        <button class="play-btn" id="playBtn" aria-label="Play through time">
+          <span class="play-icon">▶</span><span class="play-label">Play through history</span>
+        </button>
+        <div class="slider-wrap">
+          <input type="range" id="timeSlider" min="0" max="100" value="0" step="1"
+                 aria-label="Year" />
+          <div class="slider-ticks" id="sliderTicks" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="legend" id="legend" aria-label="Region legend"></div>
+    </div>
+  </section>
+
+  <!-- ===================== TOP 10 ===================== -->
+  <section class="band toplist" id="top10">
+    <div class="wrap">
+      <p class="kicker">IV · The reckoning</p>
+      <h2>The ten most likely lives.</h2>
+      <p class="body wide">
+        Cross every era with every region, weight each by the births that truly happened, and
+        rank them. Nine of the ten are farmers; not one is modern; not one is Western and recent.
+        Each is a real demographic cell — and a life someone actually woke up inside, every
+        morning, for a working lifetime.
+      </p>
+      <ol class="ranks" id="ranks"></ol>
+      <p class="note small">Percentages are the share of all 117&nbsp;billion humans ever born who were born into that region and era. They sum to less than 100% because the remaining lives are spread across every other cell of the model.</p>
+    </div>
+  </section>
+
+  <!-- ===================== CAST THE LOT ===================== -->
+  <section class="band lot" id="lot">
+    <div class="wrap narrow">
+      <p class="kicker">V · Cast the lot</p>
+      <h2>Draw a life from the urn.</h2>
+      <p class="body">
+        Here is the thought experiment made literal. Each draw is a real, weighted random pull
+        from the full distribution of human births — the same odds a soul behind the veil would
+        face. Roll as many times as you like, and watch how rarely you land anywhere but a field.
+      </p>
+      <div class="lot-stage">
+        <div class="life-card" id="lifeCard" data-empty="true">
+          <div class="lc-empty" id="lcEmpty">
+            <span class="lc-urn">⚱</span>
+            <p>The urn holds every human who ever lived.<br>Cast the lot to become one of them.</p>
+          </div>
+          <div class="lc-content" id="lcContent" hidden>
+            <p class="lc-eyebrow" id="lcEyebrow"></p>
+            <h3 class="lc-title" id="lcTitle"></h3>
+            <p class="lc-scene" id="lcScene"></p>
+            <dl class="lc-stats" id="lcStats"></dl>
+            <p class="lc-coda" id="lcCoda"></p>
+          </div>
+        </div>
+        <div class="lot-controls">
+          <button class="cast-btn" id="castBtn">Cast the lot</button>
+          <div class="tally" id="tally" hidden>
+            <p class="tally-head">Your <span id="tallyN">0</span> draws so far</p>
+            <div class="tally-bars" id="tallyBars"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== THE SHAPE OF A LIFE ===================== -->
+  <section class="band life" id="life">
+    <div class="wrap">
+      <p class="kicker">VI · The shape of a life</p>
+      <h2>What the draw would hold.</h2>
+      <p class="body wide">
+        Strip away the particular century and region, and the texture of the most probable life
+        comes into focus. It is laborious, rural, and intimate with death. These are
+        representative figures for the pre-industrial world that most of humanity inhabited.
+      </p>
+      <div class="life-grid" id="lifeGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== METHOD & SOURCES ===================== -->
+  <section class="band method" id="method">
+    <div class="wrap narrow">
+      <p class="kicker">VII · How this was built</p>
+      <h2>Method &amp; sources.</h2>
+      <div class="method-cols">
+        <div class="method-text">
+          <p class="body">
+            The model starts from one fixed quantity: the number of people born in each slice of
+            history, taken directly from the Population Reference Bureau's estimate of everyone who
+            has ever lived. Those period totals are split across world regions using long-run
+            population series, and across social class using the economic-history record — where
+            roughly four in five pre-industrial people worked the land.
+          </p>
+          <p class="body">
+            Two things are firm: the total number ever born, and the fact that the modern era is a
+            thin slice of it. The regional and class splits for the deep past rest on estimates that
+            are themselves uncertain, so treat the early percentages as well-reasoned approximations
+            rather than precise counts. The full model is a single readable script; the headline
+            conclusions hold across any reasonable choice of inputs.
+          </p>
+        </div>
+        <ul class="sources" id="sources"></ul>
+      </div>
+    </div>
+    <footer class="site-foot">
+      <p>Built as an interactive demographic model. Coastlines: Natural Earth (public domain). All figures sourced above.</p>
+    </footer>
+  </section>
+</main>
+
+<script>window.__BOOT__ = true;</script>
+</body>
+</html>
