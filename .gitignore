@@ -1,0 +1,16 @@
+# local agent / tooling
+.remember/
+.gstack/
+.netlify/
+
+# build intermediates & artifacts
+site/data/_ne_raw.geojson
+*.zip
+
+# python
+__pycache__/
+*.pyc
+
+# os
+.DS_Store
+Thumbs.db
