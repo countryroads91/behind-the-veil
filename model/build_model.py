@@ -108,16 +108,17 @@ def births_between(a, b):
 #    McEvedy & Jones (pre-1 CE); the deep-past values are deliberately rounded
 #    because the underlying estimates are uncertain (see SOURCES / uncertainty).
 # ---------------------------------------------------------------------------
+# Hand-tinted antique-map palette, tuned to read on warm vellum.
 REGIONS = [
-    ("east_asia",    "East Asia",                 "#e4572e"),
-    ("south_asia",   "South Asia",                "#f3a712"),
-    ("sea",          "Southeast Asia",            "#a8c686"),
-    ("mena",         "Middle East & N. Africa",   "#c49bbb"),
-    ("europe",       "Europe",                    "#669bbc"),
-    ("ssa",          "Sub-Saharan Africa",        "#8cb369"),
-    ("central_asia", "Central Asia & the Steppe", "#bc986a"),
-    ("americas",     "The Americas",              "#5b8e7d"),
-    ("oceania",      "Oceania",                   "#9a8c98"),
+    ("east_asia",    "East Asia",                 "#b1492b"),
+    ("south_asia",   "South Asia",                "#bf8a2c"),
+    ("sea",          "Southeast Asia",            "#8a8b3f"),
+    ("mena",         "Middle East & N. Africa",   "#8a5d76"),
+    ("europe",       "Europe",                    "#4d6a86"),
+    ("ssa",          "Sub-Saharan Africa",        "#46724f"),
+    ("central_asia", "Central Asia & the Steppe", "#9c7b46"),
+    ("americas",     "The Americas",              "#2f7d72"),
+    ("oceania",      "Oceania",                   "#7d6a88"),
 ]
 REGION_IDS = [r[0] for r in REGIONS]
 
